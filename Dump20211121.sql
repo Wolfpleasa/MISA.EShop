@@ -192,8 +192,10 @@ SET character_set_client = @saved_cs_client;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_DeletePicture`(IN $PictureId CHAR(36))
     COMMENT 'Xóa ảnh'
-BEGIN
-  DELETE FROM picture WHERE PictureId = $PictureId;
+BEGIN
+
+  DELETE FROM picture WHERE PictureId = $PictureId;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -212,8 +214,10 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_DeleteProduct`(IN $ProductId CHAR(36))
     COMMENT 'Xóa hàng hóa'
-BEGIN
-  DELETE FROM product WHERE ProductId = $ProductId;
+BEGIN
+
+  DELETE FROM product WHERE ProductId = $ProductId;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -232,8 +236,10 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_GetAllProduct`()
     COMMENT 'Lấy tất cả hàng hóa'
-BEGIN
-  SELECT * FROM product WHERE ParentId IS NULL;
+BEGIN
+
+  SELECT * FROM product WHERE ParentId IS NULL;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -252,8 +258,10 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_GetAllProductGroup`()
     COMMENT 'Lấy tất cả nhóm hàng hóa'
-BEGIN
-  SELECT * FROM product_group pg;
+BEGIN
+
+  SELECT * FROM product_group pg;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -272,8 +280,10 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_GetAllUnit`()
     COMMENT 'Lấy tất cả đơn vị tính'
-BEGIN
-  SELECT * FROM unit u;
+BEGIN
+
+  SELECT * FROM unit u;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -292,8 +302,10 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_GetPictureById`(IN $PictureId CHAR(36))
     COMMENT 'Lấy ảnh theo Id'
-BEGIN
-  SELECT * FROM picture p WHERE p.PictureId = $PictureId;
+BEGIN
+
+  SELECT * FROM picture p WHERE p.PictureId = $PictureId;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -312,8 +324,10 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_GetProductById`(IN $ProductId CHAR(36))
     COMMENT 'Lấy hàng hóa theo Id hoặc parentId'
-BEGIN
-  SELECT * FROM product p WHERE p.ProductId = $ProductId OR p.ParentId = $ProductId;
+BEGIN
+
+  SELECT * FROM product p WHERE p.ProductId = $ProductId OR p.ParentId = $ProductId;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -332,8 +346,10 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_GetProductByProductCode`(IN $ProductCode VARCHAR(20))
     COMMENT 'Lấy hàng hóa theo mã vạch'
-BEGIN
-  SELECT * FROM product p WHERE p.ProductCode = $ProductCode;
+BEGIN
+
+  SELECT * FROM product p WHERE p.ProductCode = $ProductCode;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -352,8 +368,10 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_GetProductBySKUCode`(IN $SKUCode VARCHAR(20))
     COMMENT 'Lấy hàng hóa theo mã SKU'
-BEGIN
-   SELECT * FROM product p WHERE p.SKUCode = $SKUCode;
+BEGIN
+
+   SELECT * FROM product p WHERE p.SKUCode = $SKUCode;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -372,8 +390,10 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_GetProductGroupByName`(IN $ProductGroupName VARCHAR(255))
     COMMENT 'Hàm lấy nhóm hàng hóa theo tên'
-BEGIN
-  SELECT * FROM product_group pg WHERE pg.ProductGroupName = $ProductGroupName;
+BEGIN
+
+  SELECT * FROM product_group pg WHERE pg.ProductGroupName = $ProductGroupName;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -391,10 +411,14 @@ DELIMITER ;
 /*!50003 SET sql_mode              = 'STRICT_TRANS_TABLES,NO_ENGINE_SUBSTITUTION' */ ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_GetProductWithDetailById`(IN $ProductId CHAR(36))
-BEGIN
-  SELECT * from product p WHERE p.ProductId = $ProductId;
-
-  SELECT * from product p WHERE p.ParentId = $ProductId;
+BEGIN
+
+  SELECT * from product p WHERE p.ProductId = $ProductId;
+
+
+
+  SELECT * from product p WHERE p.ParentId = $ProductId;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -413,11 +437,16 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_GetSKUCodeByName`(IN $ProductName varchar(100))
     COMMENT 'Lấy mã SKU để sinh tự động'
-BEGIN
-  SELECT
-    SKUCode
-  FROM product p
-  WHERE p.ProductName = $ProductName ORDER BY LENGTH(SKUCode) DESC, SKUCode DESC;
+BEGIN
+
+  SELECT
+
+    SKUCode
+
+  FROM product p
+
+  WHERE p.ProductName = $ProductName ORDER BY LENGTH(SKUCode) DESC, SKUCode DESC;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -436,8 +465,10 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_GetUnitByName`(IN $UnitName VARCHAR(100))
     COMMENT 'Hàm lấy đơn vị theo tên'
-BEGIN
-    SELECT * FROM unit u WHERE u.UnitName = $UnitName;
+BEGIN
+
+    SELECT * FROM unit u WHERE u.UnitName = $UnitName;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -456,9 +487,12 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_InsertPicture`(IN $PictureId CHAR(36), IN $PictureName VARCHAR(100), IN $PictureTail VARCHAR(255), IN $Type INT , IN $PicturePath VARCHAR(255))
     COMMENT 'Thêm ảnh'
-BEGIN
-  INSERT picture (PictureId, PictureName, PictureTail, PicturePath, Type)
-  VALUES ($PictureId, $PictureName, $PictureTail, $PicturePath, $Type);
+BEGIN
+
+  INSERT picture (PictureId, PictureName, PictureTail, PicturePath, Type)
+
+  VALUES ($PictureId, $PictureName, $PictureTail, $PicturePath, $Type);
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -477,12 +511,18 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_InsertProduct`(IN $ProductId CHAR(36), IN $ProductName VARCHAR(100), IN $SKUCode VARCHAR(20), IN $ProductCode VARCHAR(20), IN $PurchasePrice DOUBLE, IN $SellingPrice DOUBLE, IN $Display INT, IN $StatusBusiness INT, IN $Color VARCHAR(255), IN $ParentId CHAR(36), IN $UnitId CHAR(36), IN $ProductGroupId CHAR(36), IN $PictureId CHAR(36), IN $Description VARCHAR(255), IN $CreateDate VARCHAR(255))
     COMMENT 'Thêm hàng hóa'
-BEGIN
-  IF ISNULL($ProductId) THEN
-    SET $ProductId = UUID();
-  END IF;
-  INSERT product (ProductId, ProductName, SKUCode, ProductCode, PurchasePrice, SellingPrice, Display, StatusBusiness, Color, ParentId, UnitId, ProductGroupId, PictureId, Description, CreateDate) 
-  VALUES ($ProductId, $ProductName, $SKUCode, $ProductCode, $PurchasePrice, $SellingPrice, $Display, $StatusBusiness, $Color, $ParentId, $UnitId, $ProductGroupId, $PictureId, $Description, $CreateDate);
+BEGIN
+
+  IF ISNULL($ProductId) THEN
+
+    SET $ProductId = UUID();
+
+  END IF;
+
+  INSERT product (ProductId, ProductName, SKUCode, ProductCode, PurchasePrice, SellingPrice, Display, StatusBusiness, Color, ParentId, UnitId, ProductGroupId, PictureId, Description, CreateDate) 
+
+  VALUES ($ProductId, $ProductName, $SKUCode, $ProductCode, $PurchasePrice, $SellingPrice, $Display, $StatusBusiness, $Color, $ParentId, $UnitId, $ProductGroupId, $PictureId, $Description, $CreateDate);
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -501,11 +541,16 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_InsertProductGroup`(IN $ProductGroupId CHAR(36), IN $ProductGroupName VARCHAR(100), IN $ProductGroupCode VARCHAR(20), IN $Description VARCHAR(255))
     COMMENT 'Thêm nhóm hàng hóa'
-BEGIN
-  IF $ProductGroupId IS NULL THEN
-    set $ProductGroupId = UUID();
-  END IF;
-  INSERT product_group (ProductGroupId,ProductGroupCode, ProductGroupName, Description) VALUES ($ProductGroupId, $ProductGroupCode, $ProductGroupName, $Description);
+BEGIN
+
+  IF $ProductGroupId IS NULL THEN
+
+    set $ProductGroupId = UUID();
+
+  END IF;
+
+  INSERT product_group (ProductGroupId,ProductGroupCode, ProductGroupName, Description) VALUES ($ProductGroupId, $ProductGroupCode, $ProductGroupName, $Description);
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -524,11 +569,16 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_InsertUnit`(IN $UnitId CHAR(36), IN $UnitName VARCHAR(100), IN $Description VARCHAR(255))
     COMMENT 'Thêm đơn vị tính'
-BEGIN
-  IF ISNULL($UnitId) THEN
-    SET $UnitId = UUID();
-  END IF;
-  INSERT unit (UnitId, UnitName, Description) VALUES($UnitId, $UnitName, $Description);
+BEGIN
+
+  IF ISNULL($UnitId) THEN
+
+    SET $UnitId = UUID();
+
+  END IF;
+
+  INSERT unit (UnitId, UnitName, Description) VALUES($UnitId, $UnitName, $Description);
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -547,42 +597,77 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_PagingFilterSort`(IN $where VARCHAR(255), IN $pageSize VARCHAR(10), IN $pageIndex VARCHAR(10), OUT $total VARCHAR(10), IN $sort VARCHAR(255))
     COMMENT 'Lấy dữ liệu phân trang, sắp xếp, tìm kiếm'
-BEGIN
-  IF $pageSize<0 THEN
-    SET $pageSize = 50;
-  END IF;
-
- IF $pageIndex<0 THEN
-    SET $pageIndex = 1;
-  END IF;
-  
-  SET @offset = ($pageIndex-1) * $pageSize;
-  SET @limit = $pageSize;
-   SET @defaultSort = 'CreateDate';
-  SET @defaultWhere = '1 = 1';
-  
-  IF ISNULL($where) or Length($where) = 0 THEN
-    SET $where = @defaultWhere;
-  END IF;
-
-  IF ISNULL($sort) OR LENGTH($sort)=0 THEN
-  SET $sort = @defaultSort;
-  END IF;
-
-  #Lấy paging
-  SET @sql = CONCAT('select * from view_product where ', $where ,' order by ', $sort, ' DESC limit ?,?');
-
-  PREPARE stmt FROM @sql;
-  EXECUTE stmt USING @offset,@limit;
-  DEALLOCATE PREPARE stmt;
-
-  #Lấy total count
-  SET @count = 0;
-  SET @sqlTotalCount =  Concat('select count(*)', ' from view_product where ', $where, ' into @count');
-  PREPARE stmtCount FROM @sqlTotalCount;
-  EXECUTE stmtCount;
-  DEALLOCATE PREPARE stmtCount;
-  SET $total = @count;
+BEGIN
+
+  IF $pageSize<0 THEN
+
+    SET $pageSize = 50;
+
+  END IF;
+
+
+
+ IF $pageIndex<0 THEN
+
+    SET $pageIndex = 1;
+
+  END IF;
+
+  
+
+  SET @offset = CAST(($pageIndex-1) * $pageSize AS SIGNED);
+  SET @limit = CAST($pageSize AS SIGNED);
+
+  SET @defaultSort = 'CreateDate';
+
+  SET @defaultWhere = '1 = 1';
+
+  
+
+  IF ISNULL($where) or Length($where) = 0 THEN
+
+    SET $where = @defaultWhere;
+
+  END IF;
+
+
+
+  IF ISNULL($sort) OR LENGTH($sort)=0 THEN
+
+  SET $sort = @defaultSort;
+
+  END IF;
+
+
+
+  #Lấy paging
+
+  SET @sql = CONCAT('select * from view_product where ', $where ,' order by ', $sort, ' DESC limit ?,?');
+
+
+
+  PREPARE stmt FROM @sql;
+
+  EXECUTE stmt USING @offset,@limit;
+
+  DEALLOCATE PREPARE stmt;
+
+
+
+  #Lấy total count
+
+  SET @count = 0;
+
+  SET @sqlTotalCount =  Concat('select count(*)', ' from view_product where ', $where, ' into @count');
+
+  PREPARE stmtCount FROM @sqlTotalCount;
+
+  EXECUTE stmtCount;
+
+  DEALLOCATE PREPARE stmtCount;
+
+  SET $total = @count;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
@@ -601,22 +686,38 @@ DELIMITER ;
 DELIMITER ;;
 CREATE DEFINER=`root`@`localhost` PROCEDURE `Proc_UpdateProduct`(IN $ProductId CHAR(36), IN $ProductName VARCHAR(100), IN $SKUCode VARCHAR(20), IN $ProductCode VARCHAR(20), IN $PurchasePrice DOUBLE, IN $SellingPrice DOUBLE, IN $Display INT, IN $StatusBusiness INT, IN $Color VARCHAR(255), IN $ParentId CHAR(36), IN $Unitid CHAR(36), IN $ProductGroupId CHAR(36), IN $PictureId CHAR(36), IN $Description VARCHAR(255))
     COMMENT 'Sửa thông tin hàng hóa'
-BEGIN
-  UPDATE product p
-  SET p.ProductName = $ProductName,
-      p.SKUCode = $SKUCode,
-      p.ProductCode = $ProductCode,
-      p.PurchasePrice = $PurchasePrice,
-      p.SellingPrice = $SellingPrice,
-      p.Display = $Display,
-      p.StatusBusiness = $StatusBusiness,
-      p.Color = $Color,
-      p.Description = $Description,
-      p.ParentId = $ParentId,
-      p.UnitId = $Unitid,
-      p.ProductGroupId = $ProductGroupId,
-      p.PictureId = $PictureId
-  WHERE p.ProductId = $ProductId;
+BEGIN
+
+  UPDATE product p
+
+  SET p.ProductName = $ProductName,
+
+      p.SKUCode = $SKUCode,
+
+      p.ProductCode = $ProductCode,
+
+      p.PurchasePrice = $PurchasePrice,
+
+      p.SellingPrice = $SellingPrice,
+
+      p.Display = $Display,
+
+      p.StatusBusiness = $StatusBusiness,
+
+      p.Color = $Color,
+
+      p.Description = $Description,
+
+      p.ParentId = $ParentId,
+
+      p.UnitId = $Unitid,
+
+      p.ProductGroupId = $ProductGroupId,
+
+      p.PictureId = $PictureId
+
+  WHERE p.ProductId = $ProductId;
+
 END ;;
 DELIMITER ;
 /*!50003 SET sql_mode              = @saved_sql_mode */ ;
